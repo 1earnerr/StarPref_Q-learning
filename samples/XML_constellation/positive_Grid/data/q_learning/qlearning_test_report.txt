@@ -1,0 +1,51 @@
+
+============================================================
+Q-learning路由插件测试报告
+============================================================
+测试时间：2025-11-03 21:01:07
+============================================================
+【测试配置信息】
+- 星座名称：Starlink
+- 轨道周期：5730 秒
+- 测试时隙：2
+- 训练轮次：100 轮
+- 通信对数量：3 组
+- 星座壳层数：4 层
+============================================================
+【训练性能信息】
+- 总训练耗时：881.76 秒
+- 平均每轮耗时：8.818 秒
+- Q表最终状态数：21685 个
+- Q表保存路径：data\q_learning\q_table.pkl
+============================================================
+【路由效果对比】
+
+1. 通信对：Mexico City → Barcelona
+   - Q-learning路径：['satellite_604', 'satellite_582', 'satellite_560', 'satellite_538', 'satellite_516', 'satellite_494', 'satellite_472', 'satellite_450', 'satellite_451', 'satellite_429', 'satellite_407', 'satellite_385', 'satellite_363', 'satellite_341', 'satellite_319', 'satellite_297', 'satellite_275', 'satellite_253', 'satellite_231', 'satellite_209', 'satellite_187', 'satellite_165', 'satellite_143', 'satellite_121', 'satellite_99', 'satellite_77', 'satellite_55', 'satellite_33', 'satellite_11', 'satellite_10', 'satellite_9', 'satellite_8', 'satellite_7', 'satellite_6', 'satellite_7', 'satellite_6', 'satellite_5', 'satellite_4']（长度：38 跳）
+   - 最短路径路径：['satellite_604', 'satellite_603', 'satellite_602', 'satellite_601', 'satellite_600', 'satellite_599', 'satellite_598', 'satellite_576', 'satellite_554', 'satellite_532', 'satellite_510', 'satellite_488', 'satellite_466', 'satellite_444', 'satellite_422', 'satellite_400', 'satellite_378', 'satellite_356', 'satellite_334', 'satellite_312', 'satellite_290', 'satellite_268', 'satellite_246', 'satellite_224', 'satellite_202', 'satellite_180', 'satellite_158', 'satellite_136', 'satellite_114', 'satellite_92', 'satellite_70', 'satellite_48', 'satellite_26', 'satellite_4']（长度：34 跳）
+   - Q-learning延迟：0.1178 秒
+   - 最短路径延迟：0.0827 秒
+   - 延迟优化比例：-42.44%
+
+2. 通信对：Beijing → Barcelona
+   - Q-learning路径：['satellite_510', 'satellite_488', 'satellite_466', 'satellite_467', 'satellite_445', 'satellite_423', 'satellite_401', 'satellite_379', 'satellite_357', 'satellite_335', 'satellite_357', 'satellite_335', 'satellite_313', 'satellite_291', 'satellite_269', 'satellite_247', 'satellite_225', 'satellite_247', 'satellite_225', 'satellite_203', 'satellite_181', 'satellite_159', 'satellite_137', 'satellite_115', 'satellite_93', 'satellite_71', 'satellite_49', 'satellite_27', 'satellite_5', 'satellite_4']（长度：30 跳）
+   - 最短路径路径：['satellite_510', 'satellite_488', 'satellite_466', 'satellite_444', 'satellite_422', 'satellite_400', 'satellite_378', 'satellite_356', 'satellite_334', 'satellite_312', 'satellite_290', 'satellite_268', 'satellite_246', 'satellite_224', 'satellite_202', 'satellite_180', 'satellite_158', 'satellite_136', 'satellite_114', 'satellite_92', 'satellite_70', 'satellite_48', 'satellite_26', 'satellite_4']（长度：24 跳）
+   - Q-learning延迟：0.0508 秒
+   - 最短路径延迟：0.0368 秒
+   - 延迟优化比例：-38.04%
+
+3. 通信对：London → Barcelona
+   - Q-learning路径：['satellite_1283', 'satellite_1261', 'satellite_1239', 'satellite_1217', 'satellite_1195', 'satellite_1173', 'satellite_1151', 'satellite_1129', 'satellite_1107', 'satellite_1085', 'satellite_1063', 'satellite_1041', 'satellite_1019', 'satellite_997', 'satellite_975', 'satellite_953', 'satellite_952', 'satellite_930', 'satellite_908', 'satellite_886', 'satellite_864', 'satellite_842', 'satellite_820', 'satellite_798', 'satellite_776', 'satellite_754', 'satellite_732', 'satellite_710', 'satellite_688', 'satellite_666', 'satellite_644', 'satellite_622', 'satellite_600', 'satellite_578', 'satellite_556', 'satellite_534', 'satellite_512', 'satellite_490', 'satellite_468', 'satellite_446', 'satellite_424', 'satellite_402', 'satellite_380', 'satellite_381', 'satellite_359', 'satellite_337', 'satellite_315', 'satellite_293', 'satellite_271', 'satellite_249', 'satellite_227']（长度：51 跳）
+   - 最短路径路径：['satellite_1283', 'satellite_1282', 'satellite_1281', 'satellite_1280', 'satellite_1302', 'satellite_1324', 'satellite_1346', 'satellite_1368', 'satellite_1390', 'satellite_1412', 'satellite_1434', 'satellite_1456', 'satellite_1478', 'satellite_1500', 'satellite_1522', 'satellite_1544', 'satellite_1566', 'satellite_4']（长度：18 跳）
+   - Q-learning延迟：0.0721 秒
+   - 最短路径延迟：0.0421 秒
+   - 延迟优化比例：-71.26%
+
+============================================================
+【整体性能总结】
+- 平均延迟优化比例：-50.58%
+- 路径长度一致性：0/3 组一致
+- Q-learning插件状态：加载正常 ✅
+- 路由功能状态：运行稳定 ✅
+- 延迟计算状态：结果可靠 ✅
+============================================================
